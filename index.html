@@ -1,0 +1,1596 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>DentalCare Premium — Sorria com Confiança</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --primary: #1a6fff;
+      --primary-dark: #0d4fd6;
+      --accent: #00d4aa;
+      --dark: #0d1b2a;
+      --gray: #4a5568;
+      --light: #f7fafc;
+      --white: #ffffff;
+      --gradient: linear-gradient(135deg, #1a6fff 0%, #00d4aa 100%);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      color: var(--dark);
+      background: var(--white);
+      overflow-x: hidden;
+    }
+
+    /* ===== NAVBAR ===== */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      padding: 1rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: all 0.3s ease;
+      background: transparent;
+    }
+
+    nav.scrolled {
+      background: rgba(255,255,255,0.97);
+      box-shadow: 0 2px 20px rgba(0,0,0,0.08);
+      padding: 0.7rem 2rem;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--white);
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    nav.scrolled .logo { color: var(--primary); }
+
+    .logo i { font-size: 1.6rem; }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: rgba(255,255,255,0.9);
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+
+    nav.scrolled .nav-links a { color: var(--gray); }
+    .nav-links a:hover { color: var(--accent) !important; }
+
+    .nav-cta {
+      background: var(--white);
+      color: var(--primary) !important;
+      padding: 0.5rem 1.4rem;
+      border-radius: 50px;
+      font-weight: 600 !important;
+      transition: all 0.3s !important;
+    }
+
+    nav.scrolled .nav-cta {
+      background: var(--gradient);
+      color: var(--white) !important;
+    }
+
+    .nav-cta:hover { transform: translateY(-2px); box-shadow: 0 4px 15px rgba(26,111,255,0.4); }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none;
+    }
+
+    .hamburger span {
+      width: 26px; height: 3px;
+      background: white;
+      border-radius: 3px;
+      transition: all 0.3s;
+    }
+
+    nav.scrolled .hamburger span { background: var(--dark); }
+
+    /* ===== HERO ===== */
+    #hero {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #0d1b2a 0%, #1a3a6b 50%, #0d4fd6 100%);
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Ccircle cx='30' cy='30' r='4'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    .hero-glow {
+      position: absolute;
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(0,212,170,0.15) 0%, transparent 70%);
+      right: -100px; top: 50%;
+      transform: translateY(-50%);
+      animation: pulse 4s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: translateY(-50%) scale(1); opacity: 0.5; }
+      50% { transform: translateY(-50%) scale(1.1); opacity: 1; }
+    }
+
+    .hero-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(0,212,170,0.15);
+      border: 1px solid rgba(0,212,170,0.4);
+      color: var(--accent);
+      padding: 0.4rem 1rem;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.2rem, 4vw, 3.5rem);
+      color: var(--white);
+      line-height: 1.2;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-title span {
+      background: var(--gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-desc {
+      color: rgba(255,255,255,0.75);
+      font-size: 1.1rem;
+      line-height: 1.8;
+      margin-bottom: 2.5rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: var(--gradient);
+      color: white;
+      border: none;
+      padding: 0.9rem 2rem;
+      border-radius: 50px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: all 0.3s;
+      box-shadow: 0 4px 20px rgba(26,111,255,0.4);
+    }
+
+    .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 8px 30px rgba(26,111,255,0.5); }
+
+    .btn-outline {
+      background: transparent;
+      color: white;
+      border: 2px solid rgba(255,255,255,0.5);
+      padding: 0.9rem 2rem;
+      border-radius: 50px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: all 0.3s;
+    }
+
+    .btn-outline:hover { border-color: white; background: rgba(255,255,255,0.1); }
+
+    .hero-stats {
+      display: flex;
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+
+    .stat {
+      text-align: center;
+    }
+
+    .stat-number {
+      font-size: 2rem;
+      font-weight: 800;
+      color: white;
+      display: block;
+    }
+
+    .stat-label {
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.6);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .hero-visual {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .hero-card {
+      background: rgba(255,255,255,0.05);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 24px;
+      padding: 2.5rem;
+      width: 100%;
+      max-width: 380px;
+    }
+
+    .hero-card-header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .doctor-avatar {
+      width: 56px; height: 56px;
+      border-radius: 50%;
+      background: var(--gradient);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      color: white;
+    }
+
+    .doctor-info h4 { color: white; font-weight: 600; }
+    .doctor-info p { color: rgba(255,255,255,0.6); font-size: 0.85rem; }
+
+    .rating-stars { color: #ffc107; font-size: 0.9rem; }
+
+    .services-preview {
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+
+    .service-pill {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      background: rgba(255,255,255,0.08);
+      border-radius: 12px;
+      padding: 0.8rem 1rem;
+      color: rgba(255,255,255,0.9);
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: all 0.3s;
+      cursor: default;
+    }
+
+    .service-pill:hover { background: rgba(255,255,255,0.15); transform: translateX(4px); }
+
+    .service-pill i { color: var(--accent); width: 20px; text-align: center; }
+
+    .availability-badge {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-top: 1.5rem;
+      padding: 0.7rem 1rem;
+      background: rgba(0,212,170,0.15);
+      border: 1px solid rgba(0,212,170,0.3);
+      border-radius: 10px;
+      color: var(--accent);
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+
+    .dot-live {
+      width: 8px; height: 8px;
+      background: var(--accent);
+      border-radius: 50%;
+      animation: blink 1.5s ease-in-out infinite;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+
+    /* ===== SECTION COMUM ===== */
+    section { padding: 5rem 2rem; }
+
+    .section-label {
+      display: inline-block;
+      background: linear-gradient(135deg, rgba(26,111,255,0.1), rgba(0,212,170,0.1));
+      color: var(--primary);
+      padding: 0.3rem 1rem;
+      border-radius: 50px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 3vw, 2.8rem);
+      color: var(--dark);
+      line-height: 1.3;
+      margin-bottom: 1rem;
+    }
+
+    .section-desc {
+      color: var(--gray);
+      font-size: 1.05rem;
+      line-height: 1.8;
+      max-width: 600px;
+    }
+
+    .container { max-width: 1200px; margin: 0 auto; }
+
+    /* ===== SOBRE ===== */
+    #sobre { background: var(--light); }
+
+    .sobre-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .sobre-image {
+      position: relative;
+    }
+
+    .sobre-img-box {
+      width: 100%;
+      aspect-ratio: 4/5;
+      background: var(--gradient);
+      border-radius: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 8rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .sobre-img-box::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 50%, rgba(0,0,0,0.3) 100%);
+    }
+
+    .sobre-badge-float {
+      position: absolute;
+      bottom: -1rem;
+      right: -1rem;
+      background: white;
+      border-radius: 16px;
+      padding: 1rem 1.5rem;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.12);
+      text-align: center;
+    }
+
+    .sobre-badge-float .num { font-size: 2rem; font-weight: 800; color: var(--primary); display: block; }
+    .sobre-badge-float .label { font-size: 0.8rem; color: var(--gray); }
+
+    .sobre-features {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+
+    .feature-item {
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+    }
+
+    .feature-icon {
+      width: 44px; height: 44px;
+      min-width: 44px;
+      background: linear-gradient(135deg, rgba(26,111,255,0.1), rgba(0,212,170,0.1));
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary);
+      font-size: 1.1rem;
+    }
+
+    .feature-text h4 { font-weight: 600; margin-bottom: 0.2rem; }
+    .feature-text p { font-size: 0.9rem; color: var(--gray); line-height: 1.6; }
+
+    /* ===== SERVIÇOS ===== */
+    #servicos { background: white; }
+
+    .servicos-header { text-align: center; margin-bottom: 3.5rem; }
+    .servicos-header .section-desc { margin: 0 auto; }
+
+    .servicos-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .servico-card {
+      background: white;
+      border: 1px solid #e8ecf0;
+      border-radius: 20px;
+      padding: 2rem;
+      transition: all 0.3s;
+      cursor: default;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .servico-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: var(--gradient);
+      transform: scaleX(0);
+      transition: transform 0.3s;
+    }
+
+    .servico-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 50px rgba(26,111,255,0.12);
+      border-color: transparent;
+    }
+
+    .servico-card:hover::before { transform: scaleX(1); }
+
+    .servico-icon {
+      width: 60px; height: 60px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(26,111,255,0.1), rgba(0,212,170,0.1));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      margin-bottom: 1.2rem;
+      color: var(--primary);
+    }
+
+    .servico-card h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 0.6rem; }
+    .servico-card p { font-size: 0.9rem; color: var(--gray); line-height: 1.7; }
+
+    .servico-tag {
+      display: inline-block;
+      margin-top: 1rem;
+      background: linear-gradient(135deg, rgba(26,111,255,0.08), rgba(0,212,170,0.08));
+      color: var(--primary);
+      padding: 0.25rem 0.75rem;
+      border-radius: 50px;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    /* ===== DEPOIMENTOS ===== */
+    #depoimentos { background: var(--light); }
+
+    .depoimentos-header { text-align: center; margin-bottom: 3.5rem; }
+
+    .depoimentos-track {
+      display: flex;
+      gap: 1.5rem;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .depoimentos-slider {
+      display: flex;
+      gap: 1.5rem;
+      transition: transform 0.5s ease;
+    }
+
+    .depoimento-card {
+      min-width: 360px;
+      background: white;
+      border-radius: 20px;
+      padding: 2rem;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+      border: 1px solid #e8ecf0;
+    }
+
+    .depoimento-stars { color: #ffc107; font-size: 0.9rem; margin-bottom: 1rem; }
+
+    .depoimento-text {
+      color: var(--gray);
+      font-size: 0.95rem;
+      line-height: 1.8;
+      font-style: italic;
+      margin-bottom: 1.5rem;
+    }
+
+    .depoimento-author {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+
+    .author-avatar {
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      background: var(--gradient);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    .author-name { font-weight: 600; font-size: 0.95rem; }
+    .author-role { font-size: 0.8rem; color: var(--gray); }
+
+    .slider-controls {
+      display: flex;
+      justify-content: center;
+      gap: 0.8rem;
+      margin-top: 2rem;
+    }
+
+    .slider-dot {
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      background: #d1d5db;
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .slider-dot.active {
+      background: var(--primary);
+      width: 28px;
+      border-radius: 5px;
+    }
+
+    /* ===== PREÇOS ===== */
+    #precos { background: white; }
+    .precos-header { text-align: center; margin-bottom: 3.5rem; }
+
+    .precos-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    .preco-card {
+      border-radius: 24px;
+      padding: 2.5rem;
+      border: 1px solid #e8ecf0;
+      transition: all 0.3s;
+      position: relative;
+    }
+
+    .preco-card:hover { transform: translateY(-4px); }
+
+    .preco-card.featured {
+      background: var(--gradient);
+      border-color: transparent;
+      color: white;
+      transform: scale(1.04);
+      box-shadow: 0 20px 60px rgba(26,111,255,0.35);
+    }
+
+    .preco-card.featured:hover { transform: scale(1.04) translateY(-4px); }
+
+    .popular-badge {
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #ffc107;
+      color: #333;
+      padding: 0.3rem 1.2rem;
+      border-radius: 50px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .preco-name {
+      font-weight: 700;
+      font-size: 1rem;
+      margin-bottom: 0.5rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .preco-card.featured .preco-name { color: rgba(255,255,255,0.9); }
+
+    .preco-valor {
+      font-size: 2.8rem;
+      font-weight: 800;
+      line-height: 1;
+      margin: 1rem 0;
+    }
+
+    .preco-valor sup { font-size: 1.2rem; vertical-align: super; }
+    .preco-valor small { font-size: 1rem; font-weight: 400; opacity: 0.7; }
+
+    .preco-desc {
+      font-size: 0.9rem;
+      color: var(--gray);
+      margin-bottom: 1.5rem;
+    }
+
+    .preco-card.featured .preco-desc { color: rgba(255,255,255,0.8); }
+
+    .preco-items {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+      margin-bottom: 2rem;
+    }
+
+    .preco-items li {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      font-size: 0.9rem;
+      color: var(--gray);
+    }
+
+    .preco-card.featured .preco-items li { color: rgba(255,255,255,0.9); }
+
+    .preco-items li i {
+      color: var(--accent);
+      font-size: 0.85rem;
+      width: 18px;
+    }
+
+    .preco-card.featured .preco-items li i { color: rgba(255,255,255,0.8); }
+
+    .btn-preco {
+      width: 100%;
+      padding: 0.9rem;
+      border-radius: 50px;
+      border: 2px solid var(--primary);
+      background: transparent;
+      color: var(--primary);
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .btn-preco:hover { background: var(--primary); color: white; }
+
+    .preco-card.featured .btn-preco {
+      background: white;
+      color: var(--primary);
+      border-color: white;
+    }
+
+    .preco-card.featured .btn-preco:hover {
+      background: rgba(255,255,255,0.9);
+    }
+
+    /* ===== FAQ ===== */
+    #faq { background: var(--light); }
+    .faq-header { text-align: center; margin-bottom: 3.5rem; }
+
+    .faq-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .faq-item {
+      background: white;
+      border-radius: 16px;
+      border: 1px solid #e8ecf0;
+      overflow: hidden;
+    }
+
+    .faq-question {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.2rem 1.5rem;
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--dark);
+      text-align: left;
+      gap: 1rem;
+      transition: background 0.2s;
+      font-family: inherit;
+    }
+
+    .faq-question:hover { background: var(--light); }
+
+    .faq-question i {
+      color: var(--primary);
+      transition: transform 0.3s;
+      font-size: 0.85rem;
+      min-width: 16px;
+    }
+
+    .faq-item.open .faq-question i { transform: rotate(180deg); }
+
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease, padding 0.3s;
+      padding: 0 1.5rem;
+      color: var(--gray);
+      font-size: 0.9rem;
+      line-height: 1.8;
+    }
+
+    .faq-item.open .faq-answer {
+      max-height: 200px;
+      padding: 0 1.5rem 1.2rem;
+    }
+
+    /* ===== CONTATO ===== */
+    #contato {
+      background: linear-gradient(135deg, #0d1b2a 0%, #1a3a6b 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    #contato::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.02'%3E%3Ccircle cx='30' cy='30' r='4'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    .contato-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 5rem;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .contato-info .section-title { color: white; }
+    .contato-info .section-desc { color: rgba(255,255,255,0.7); }
+
+    .contato-items {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+      margin-top: 2.5rem;
+    }
+
+    .contato-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      color: rgba(255,255,255,0.85);
+      font-size: 0.95rem;
+    }
+
+    .contato-item i {
+      width: 42px; height: 42px;
+      min-width: 42px;
+      background: rgba(255,255,255,0.08);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent);
+      font-size: 1rem;
+    }
+
+    .contato-form {
+      background: rgba(255,255,255,0.05);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 24px;
+      padding: 2.5rem;
+    }
+
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      margin-bottom: 1rem;
+    }
+
+    .form-group label {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: rgba(255,255,255,0.8);
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 12px;
+      padding: 0.85rem 1rem;
+      color: white;
+      font-family: inherit;
+      font-size: 0.95rem;
+      transition: border 0.2s;
+      outline: none;
+    }
+
+    .form-group input::placeholder,
+    .form-group textarea::placeholder {
+      color: rgba(255,255,255,0.35);
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--accent);
+      background: rgba(255,255,255,0.12);
+    }
+
+    .form-group select option { background: #1a3a6b; color: white; }
+    .form-group textarea { resize: vertical; min-height: 100px; }
+
+    .btn-submit {
+      width: 100%;
+      padding: 1rem;
+      background: var(--gradient);
+      color: white;
+      border: none;
+      border-radius: 50px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      margin-top: 0.5rem;
+      font-family: inherit;
+    }
+
+    .btn-submit:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(26,111,255,0.4); }
+
+    .form-success {
+      display: none;
+      text-align: center;
+      padding: 2rem;
+      color: white;
+    }
+
+    .form-success i { font-size: 3rem; color: var(--accent); display: block; margin-bottom: 1rem; }
+    .form-success h3 { margin-bottom: 0.5rem; }
+    .form-success p { color: rgba(255,255,255,0.7); }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: #070f1a;
+      color: rgba(255,255,255,0.6);
+      padding: 3rem 2rem 1.5rem;
+    }
+
+    .footer-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1fr;
+      gap: 3rem;
+      margin-bottom: 3rem;
+    }
+
+    .footer-brand .logo { color: white; margin-bottom: 1rem; display: inline-flex; }
+    .footer-brand p { font-size: 0.9rem; line-height: 1.7; }
+
+    .footer-col h4 {
+      color: white;
+      font-weight: 600;
+      margin-bottom: 1.2rem;
+      font-size: 0.95rem;
+    }
+
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+    .footer-col ul a { text-decoration: none; color: rgba(255,255,255,0.55); font-size: 0.9rem; transition: color 0.2s; }
+    .footer-col ul a:hover { color: var(--accent); }
+
+    .footer-bottom {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding-top: 1.5rem;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.85rem;
+    }
+
+    .social-links { display: flex; gap: 0.8rem; }
+    .social-link {
+      width: 36px; height: 36px;
+      background: rgba(255,255,255,0.08);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255,255,255,0.6);
+      text-decoration: none;
+      transition: all 0.3s;
+    }
+    .social-link:hover { background: var(--primary); color: white; }
+
+    /* ===== WHATSAPP BTN ===== */
+    .whatsapp-float {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      z-index: 999;
+      width: 56px; height: 56px;
+      background: #25d366;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 1.6rem;
+      text-decoration: none;
+      box-shadow: 0 4px 20px rgba(37,211,102,0.4);
+      transition: all 0.3s;
+      animation: float 3s ease-in-out infinite;
+    }
+
+    .whatsapp-float:hover { transform: scale(1.1); box-shadow: 0 8px 30px rgba(37,211,102,0.5); }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    /* ===== SCROLL REVEAL ===== */
+    .reveal { opacity: 0; transform: translateY(30px); transition: all 0.6s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ===== MOBILE ===== */
+    @media (max-width: 900px) {
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .nav-links.open {
+        display: flex;
+        flex-direction: column;
+        position: fixed;
+        top: 0; left: 0; right: 0; bottom: 0;
+        background: var(--dark);
+        align-items: center;
+        justify-content: center;
+        gap: 2rem;
+        z-index: 999;
+      }
+      .nav-links.open a { font-size: 1.2rem; }
+      .nav-links.open .nav-cta { background: var(--gradient); color: white !important; }
+
+      .hero-content { grid-template-columns: 1fr; gap: 3rem; padding-top: 5rem; }
+      .hero-visual { display: none; }
+      .hero-stats { gap: 1.5rem; }
+
+      .sobre-grid { grid-template-columns: 1fr; }
+      .sobre-image { display: none; }
+
+      .servicos-grid { grid-template-columns: 1fr; }
+      .precos-grid { grid-template-columns: 1fr; }
+      .preco-card.featured { transform: none; }
+
+      .faq-grid { grid-template-columns: 1fr; }
+      .contato-grid { grid-template-columns: 1fr; gap: 3rem; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#" class="logo"><i class="fas fa-tooth"></i> DentalCare</a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#sobre">Sobre</a></li>
+    <li><a href="#servicos">Serviços</a></li>
+    <li><a href="#depoimentos">Depoimentos</a></li>
+    <li><a href="#precos">Planos</a></li>
+    <li><a href="#faq">FAQ</a></li>
+    <li><a href="#contato" class="nav-cta">Agendar Consulta</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-content">
+    <div class="hero-text">
+      <div class="hero-badge"><i class="fas fa-star"></i> #1 em Excelência Odontológica</div>
+      <h1 class="hero-title">
+        O sorriso que você merece,<br/>
+        <span>cuidado que transforma</span>
+      </h1>
+      <p class="hero-desc">
+        Tecnologia de ponta, profissionais especializados e um atendimento humanizado que coloca você em primeiro lugar. Sua saúde bucal, nossa missão.
+      </p>
+      <div class="hero-actions">
+        <a href="#contato" class="btn-primary"><i class="fas fa-calendar-check"></i> Agendar Consulta Gratuita</a>
+        <a href="#servicos" class="btn-outline"><i class="fas fa-play-circle"></i> Ver Serviços</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat">
+          <span class="stat-number" data-count="15">0</span>
+          <span class="stat-label">Anos de Experiência</span>
+        </div>
+        <div class="stat">
+          <span class="stat-number" data-count="4800">0</span>
+          <span class="stat-label">Pacientes Atendidos</span>
+        </div>
+        <div class="stat">
+          <span class="stat-number" data-count="98">0</span>
+          <span class="stat-label">% Satisfação</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-card">
+        <div class="hero-card-header">
+          <div class="doctor-avatar"><i class="fas fa-user-md"></i></div>
+          <div class="doctor-info">
+            <h4>Dr. Rafael Mendes</h4>
+            <p>Ortodontista • CRO 12.345</p>
+            <div class="rating-stars">★★★★★ <span style="color:rgba(255,255,255,0.5);font-size:0.8rem;">5.0</span></div>
+          </div>
+        </div>
+        <div class="services-preview">
+          <div class="service-pill"><i class="fas fa-tooth"></i> Implante Dental</div>
+          <div class="service-pill"><i class="fas fa-smile"></i> Clareamento</div>
+          <div class="service-pill"><i class="fas fa-teeth"></i> Ortodontia</div>
+          <div class="service-pill"><i class="fas fa-shield-alt"></i> Prevenção e Limpeza</div>
+        </div>
+        <div class="availability-badge">
+          <div class="dot-live"></div>
+          Agenda aberta para esta semana
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOBRE -->
+<section id="sobre">
+  <div class="container">
+    <div class="sobre-grid">
+      <div class="sobre-image">
+        <div class="sobre-img-box">🦷</div>
+        <div class="sobre-badge-float">
+          <span class="num">15+</span>
+          <span class="label">Anos de Excelência</span>
+        </div>
+      </div>
+      <div class="sobre-texto reveal">
+        <span class="section-label">Sobre Nós</span>
+        <h2 class="section-title">Dedicados à sua saúde e ao seu sorriso</h2>
+        <p class="section-desc">Nossa clínica nasceu do desejo de oferecer odontologia de alto nível com acolhimento humano. Combinamos tecnologia moderna com uma equipe experiente e apaixonada pelo que faz.</p>
+        <div class="sobre-features">
+          <div class="feature-item">
+            <div class="feature-icon"><i class="fas fa-microscope"></i></div>
+            <div class="feature-text">
+              <h4>Tecnologia de Última Geração</h4>
+              <p>Equipamentos digitais, tomografia 3D e scanner intraoral para diagnósticos precisos e tratamentos mais eficazes.</p>
+            </div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon"><i class="fas fa-heart"></i></div>
+            <div class="feature-text">
+              <h4>Atendimento Humanizado</h4>
+              <p>Cada paciente é único. Criamos planos personalizados e garantimos conforto em todos os procedimentos.</p>
+            </div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon"><i class="fas fa-certificate"></i></div>
+            <div class="feature-text">
+              <h4>Profissionais Certificados</h4>
+              <p>Equipe com especializações reconhecidas e atualização constante nas melhores técnicas odontológicas.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVIÇOS -->
+<section id="servicos">
+  <div class="container">
+    <div class="servicos-header reveal">
+      <span class="section-label">Nossos Serviços</span>
+      <h2 class="section-title">Tudo que seu sorriso precisa</h2>
+      <p class="section-desc">Do tratamento preventivo ao estético, oferecemos uma gama completa de soluções odontológicas com qualidade e segurança.</p>
+    </div>
+    <div class="servicos-grid">
+      <div class="servico-card reveal">
+        <div class="servico-icon"><i class="fas fa-tooth"></i></div>
+        <h3>Implante Dental</h3>
+        <p>Substitua dentes perdidos com implantes de titânio que funcionam e parecem naturais, devolvendo sua confiança e função mastigatória.</p>
+        <span class="servico-tag">Alta complexidade</span>
+      </div>
+      <div class="servico-card reveal">
+        <div class="servico-icon"><i class="fas fa-star"></i></div>
+        <h3>Clareamento Dental</h3>
+        <p>Sorria com mais brilho! Clareamento a laser ou moldeiras personalizadas com resultado seguro e duradouro de até 8 tons.</p>
+        <span class="servico-tag">Estético</span>
+      </div>
+      <div class="servico-card reveal">
+        <div class="servico-icon"><i class="fas fa-teeth"></i></div>
+        <h3>Ortodontia</h3>
+        <p>Aparelho metálico, estético ou alinhadores invisíveis. Corrija o alinhamento e conquiste o sorriso perfeito que sempre sonhou.</p>
+        <span class="servico-tag">Alinhamento</span>
+      </div>
+      <div class="servico-card reveal">
+        <div class="servico-icon"><i class="fas fa-shield-alt"></i></div>
+        <h3>Prevenção e Limpeza</h3>
+        <p>Profilaxia, aplicação de flúor e orientações personalizadas para manter sua saúde bucal em dia e evitar problemas futuros.</p>
+        <span class="servico-tag">Preventivo</span>
+      </div>
+      <div class="servico-card reveal">
+        <div class="servico-icon"><i class="fas fa-magic"></i></div>
+        <h3>Lentes de Contato Dental</h3>
+        <p>Facetas ultra-finas de porcelana que transformam o formato, cor e tamanho dos dentes com resultados deslumbrantes.</p>
+        <span class="servico-tag">Estético premium</span>
+      </div>
+      <div class="servico-card reveal">
+        <div class="servico-icon"><i class="fas fa-child"></i></div>
+        <h3>Odontopediatria</h3>
+        <p>Ambiente lúdico e profissionais especializados no atendimento infantil, tornando a visita ao dentista uma experiência positiva.</p>
+        <span class="servico-tag">Crianças</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DEPOIMENTOS -->
+<section id="depoimentos">
+  <div class="container">
+    <div class="depoimentos-header reveal">
+      <span class="section-label">Depoimentos</span>
+      <h2 class="section-title">O que nossos pacientes dizem</h2>
+      <p class="section-desc">Mais de 4.800 histórias de transformação. Veja o que nossos pacientes falam sobre a experiência DentalCare.</p>
+    </div>
+    <div class="depoimentos-track">
+      <div class="depoimentos-slider" id="depoimentosSlider">
+        <div class="depoimento-card">
+          <div class="depoimento-stars">★★★★★</div>
+          <p class="depoimento-text">"Fiz meu implante aqui e ficou incrível! O Dr. Rafael é muito atencioso e explicou cada etapa do processo. O resultado superou minhas expectativas."</p>
+          <div class="depoimento-author">
+            <div class="author-avatar">AM</div>
+            <div><div class="author-name">Ana Maria S.</div><div class="author-role">Implante Dental</div></div>
+          </div>
+        </div>
+        <div class="depoimento-card">
+          <div class="depoimento-stars">★★★★★</div>
+          <p class="depoimento-text">"Tinha muito medo de dentista, mas a equipe foi tão acolhedora que agora venho sem ansiedade. Fiz clareamento e o resultado em 3 semanas foi sensacional!"</p>
+          <div class="depoimento-author">
+            <div class="author-avatar">CR</div>
+            <div><div class="author-name">Carlos R.</div><div class="author-role">Clareamento</div></div>
+          </div>
+        </div>
+        <div class="depoimento-card">
+          <div class="depoimento-stars">★★★★★</div>
+          <p class="depoimento-text">"As lentes de contato dental mudaram minha vida! Sempre fui insegura com meu sorriso e hoje não consigo parar de sorrir. Recomendo demais!"</p>
+          <div class="depoimento-author">
+            <div class="author-avatar">JL</div>
+            <div><div class="author-name">Juliana L.</div><div class="author-role">Lentes de Contato</div></div>
+          </div>
+        </div>
+        <div class="depoimento-card">
+          <div class="depoimento-stars">★★★★★</div>
+          <p class="depoimento-text">"Minha filha de 8 anos adora vir aqui! O espaço infantil é incrível e os profissionais têm uma paciência enorme. Nunca vi ela tão tranquila num consultório."</p>
+          <div class="depoimento-author">
+            <div class="author-avatar">MP</div>
+            <div><div class="author-name">Márcia P.</div><div class="author-role">Odontopediatria</div></div>
+          </div>
+        </div>
+        <div class="depoimento-card">
+          <div class="depoimento-stars">★★★★★</div>
+          <p class="depoimento-text">"Ortodontia com alinhadores invisíveis foi a melhor escolha. Ninguém percebia que eu estava usando e em 14 meses meus dentes ficaram perfeitos!"</p>
+          <div class="depoimento-author">
+            <div class="author-avatar">RM</div>
+            <div><div class="author-name">Roberto M.</div><div class="author-role">Ortodontia</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="slider-controls" id="sliderDots"></div>
+  </div>
+</section>
+
+<!-- PREÇOS -->
+<section id="precos">
+  <div class="container">
+    <div class="precos-header reveal">
+      <span class="section-label">Planos e Preços</span>
+      <h2 class="section-title">Investimento acessível no seu sorriso</h2>
+      <p class="section-desc">Planos transparentes e sem surpresas. Parcelamento em até 18x no cartão.</p>
+    </div>
+    <div class="precos-grid">
+      <div class="preco-card reveal">
+        <div class="preco-name">Essencial</div>
+        <div class="preco-valor"><sup>R$</sup>89<small>/mês</small></div>
+        <p class="preco-desc">Ideal para cuidados preventivos e manutenção da saúde bucal.</p>
+        <ul class="preco-items">
+          <li><i class="fas fa-check"></i> 1 consulta mensal</li>
+          <li><i class="fas fa-check"></i> Profilaxia semestral</li>
+          <li><i class="fas fa-check"></i> Radiografias incluídas</li>
+          <li><i class="fas fa-check"></i> Aplicação de flúor</li>
+          <li style="opacity:0.4"><i class="fas fa-times"></i> Procedimentos estéticos</li>
+          <li style="opacity:0.4"><i class="fas fa-times"></i> Prioridade no agendamento</li>
+        </ul>
+        <button class="btn-preco" onclick="document.getElementById('contato').scrollIntoView({behavior:'smooth'})">Começar Agora</button>
+      </div>
+      <div class="preco-card featured reveal">
+        <div class="popular-badge">⭐ Mais Popular</div>
+        <div class="preco-name">Premium</div>
+        <div class="preco-valor"><sup>R$</sup>199<small>/mês</small></div>
+        <p class="preco-desc">O plano completo para quem quer o melhor cuidado e sorriso impecável.</p>
+        <ul class="preco-items">
+          <li><i class="fas fa-check"></i> Consultas ilimitadas</li>
+          <li><i class="fas fa-check"></i> Profilaxia trimestral</li>
+          <li><i class="fas fa-check"></i> Clareamento anual</li>
+          <li><i class="fas fa-check"></i> Radiografias incluídas</li>
+          <li><i class="fas fa-check"></i> 20% desconto estéticos</li>
+          <li><i class="fas fa-check"></i> Prioridade no agendamento</li>
+        </ul>
+        <button class="btn-preco" onclick="document.getElementById('contato').scrollIntoView({behavior:'smooth'})">Quero Este Plano</button>
+      </div>
+      <div class="preco-card reveal">
+        <div class="preco-name">Família</div>
+        <div class="preco-valor"><sup>R$</sup>349<small>/mês</small></div>
+        <p class="preco-desc">Cuide de toda a família com um plano que cobre de 2 a 4 pessoas.</p>
+        <ul class="preco-items">
+          <li><i class="fas fa-check"></i> Até 4 beneficiários</li>
+          <li><i class="fas fa-check"></i> Consultas ilimitadas</li>
+          <li><i class="fas fa-check"></i> Profilaxia semestral/pessoa</li>
+          <li><i class="fas fa-check"></i> Odontopediatria inclusa</li>
+          <li><i class="fas fa-check"></i> 15% desconto em todos</li>
+          <li><i class="fas fa-check"></i> Atendimento de urgência</li>
+        </ul>
+        <button class="btn-preco" onclick="document.getElementById('contato').scrollIntoView({behavior:'smooth'})">Começar Agora</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="container">
+    <div class="faq-header reveal">
+      <span class="section-label">Dúvidas Frequentes</span>
+      <h2 class="section-title">Perguntas & Respostas</h2>
+      <p class="section-desc">Encontre respostas para as principais dúvidas antes de agendar sua consulta.</p>
+    </div>
+    <div class="faq-grid">
+      <div class="faq-item reveal">
+        <button class="faq-question">A primeira consulta é gratuita? <i class="fas fa-chevron-down"></i></button>
+        <div class="faq-answer">Sim! Oferecemos a primeira consulta de avaliação totalmente gratuita. Nela você conhece nossa clínica, conversa com o dentista e recebe um plano de tratamento personalizado sem compromisso.</div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-question">Quais formas de pagamento são aceitas? <i class="fas fa-chevron-down"></i></button>
+        <div class="faq-answer">Aceitamos cartões de crédito e débito, Pix, dinheiro e parcelamos em até 18x no cartão sem juros. Trabalhamos com convênios e planos odontológicos de diversas operadoras.</div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-question">O clareamento dental é seguro? <i class="fas fa-chevron-down"></i></button>
+        <div class="faq-answer">Sim, quando realizado por profissionais habilitados é totalmente seguro. Fazemos uma avaliação prévia para verificar se há sensibilidade e escolhemos o método mais adequado para cada paciente.</div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-question">Quanto tempo dura um tratamento de implante? <i class="fas fa-chevron-down"></i></button>
+        <div class="faq-answer">O processo completo dura em média de 3 a 6 meses, incluindo a fase de osseointegração. A cirurgia em si é rápida (30-60 min) e feita sob anestesia local com mínimo desconforto.</div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-question">Atendem crianças a partir de que idade? <i class="fas fa-chevron-down"></i></button>
+        <div class="faq-answer">Atendemos crianças a partir dos 6 meses de idade para a consulta de primeira infância. A partir dos 3 anos realizamos o atendimento odontopediátrico completo em ambiente adaptado e lúdico.</div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-question">Tem atendimento de urgência? <i class="fas fa-chevron-down"></i></button>
+        <div class="faq-answer">Sim! Temos atendimento de urgência para dores de dente, traumas e emergências. Entre em contato pelo WhatsApp e daremos prioridade máxima ao seu atendimento.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTATO -->
+<section id="contato">
+  <div class="container">
+    <div class="contato-grid">
+      <div class="contato-info reveal">
+        <span class="section-label">Contato</span>
+        <h2 class="section-title">Agende sua consulta gratuita hoje</h2>
+        <p class="section-desc">Dê o primeiro passo para transformar seu sorriso. Nossa equipe responde em até 1 hora.</p>
+        <div class="contato-items">
+          <div class="contato-item"><i class="fas fa-map-marker-alt"></i> Av. Paulista, 1000 — São Paulo, SP</div>
+          <div class="contato-item"><i class="fas fa-phone"></i> (11) 9 9999-9999</div>
+          <div class="contato-item"><i class="fas fa-envelope"></i> contato@dentalcare.com.br</div>
+          <div class="contato-item"><i class="fas fa-clock"></i> Seg–Sex: 8h–19h | Sáb: 8h–13h</div>
+        </div>
+      </div>
+      <div class="contato-form reveal" id="formWrapper">
+        <form id="contatoForm">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Nome completo</label>
+              <input type="text" placeholder="Seu nome" required/>
+            </div>
+            <div class="form-group">
+              <label>Telefone / WhatsApp</label>
+              <input type="tel" placeholder="(00) 00000-0000" required id="telInput"/>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>E-mail</label>
+            <input type="email" placeholder="seu@email.com" required/>
+          </div>
+          <div class="form-group">
+            <label>Serviço de interesse</label>
+            <select required>
+              <option value="" disabled selected>Selecione um serviço</option>
+              <option>Implante Dental</option>
+              <option>Clareamento Dental</option>
+              <option>Ortodontia</option>
+              <option>Lentes de Contato Dental</option>
+              <option>Prevenção e Limpeza</option>
+              <option>Odontopediatria</option>
+              <option>Outro</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Mensagem (opcional)</label>
+            <textarea placeholder="Conte-nos mais sobre o que precisa..."></textarea>
+          </div>
+          <button type="submit" class="btn-submit"><i class="fas fa-paper-plane"></i> Enviar e Agendar</button>
+        </form>
+        <div class="form-success" id="formSuccess">
+          <i class="fas fa-check-circle"></i>
+          <h3>Mensagem enviada!</h3>
+          <p>Nossa equipe entrará em contato em até 1 hora. Obrigado pela confiança! 😊</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="#" class="logo"><i class="fas fa-tooth"></i> DentalCare</a>
+      <p>Cuidando do seu sorriso com excelência, tecnologia e carinho há mais de 15 anos.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Serviços</h4>
+      <ul>
+        <li><a href="#servicos">Implante Dental</a></li>
+        <li><a href="#servicos">Clareamento</a></li>
+        <li><a href="#servicos">Ortodontia</a></li>
+        <li><a href="#servicos">Lentes de Contato</a></li>
+        <li><a href="#servicos">Odontopediatria</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Links</h4>
+      <ul>
+        <li><a href="#sobre">Sobre Nós</a></li>
+        <li><a href="#depoimentos">Depoimentos</a></li>
+        <li><a href="#precos">Planos</a></li>
+        <li><a href="#faq">Dúvidas</a></li>
+        <li><a href="#contato">Contato</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Horário</h4>
+      <ul>
+        <li><a href="#">Seg–Sex: 8h às 19h</a></li>
+        <li><a href="#">Sábado: 8h às 13h</a></li>
+        <li><a href="#">Urgências: 24h (WhatsApp)</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 DentalCare Premium. Todos os direitos reservados.</span>
+    <div class="social-links">
+      <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+      <a href="#" class="social-link"><i class="fab fa-facebook"></i></a>
+      <a href="#" class="social-link"><i class="fab fa-whatsapp"></i></a>
+      <a href="#" class="social-link"><i class="fab fa-youtube"></i></a>
+    </div>
+  </div>
+</footer>
+
+<!-- WHATSAPP -->
+<a href="https://wa.me/5511999999999?text=Olá! Gostaria de agendar uma consulta." class="whatsapp-float" target="_blank" title="Falar no WhatsApp">
+  <i class="fab fa-whatsapp"></i>
+</a>
+
+<script>
+  // NAV SCROLL
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // HAMBURGER
+  const hamburger = document.getElementById('hamburger');
+  const navLinks = document.getElementById('navLinks');
+  hamburger.addEventListener('click', () => {
+    navLinks.classList.toggle('open');
+  });
+  navLinks.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => navLinks.classList.remove('open'));
+  });
+
+  // COUNTER ANIMATION
+  function animateCounter(el, target) {
+    let start = 0;
+    const duration = 2000;
+    const step = target / (duration / 16);
+    const timer = setInterval(() => {
+      start += step;
+      if (start >= target) { el.textContent = target + (el.dataset.suffix || ''); clearInterval(timer); }
+      else el.textContent = Math.floor(start) + (el.dataset.suffix || '');
+    }, 16);
+  }
+
+  const counterObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const el = entry.target;
+        const val = parseInt(el.dataset.count);
+        animateCounter(el, val);
+        counterObserver.unobserve(el);
+      }
+    });
+  }, { threshold: 0.5 });
+
+  document.querySelectorAll('[data-count]').forEach(el => counterObserver.observe(el));
+
+  // REVEAL SCROLL
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+  // SLIDER DEPOIMENTOS
+  const slider = document.getElementById('depoimentosSlider');
+  const cards = slider.querySelectorAll('.depoimento-card');
+  const dotsContainer = document.getElementById('sliderDots');
+  let current = 0;
+  let autoSlide;
+
+  cards.forEach((_, i) => {
+    const dot = document.createElement('button');
+    dot.className = 'slider-dot' + (i === 0 ? ' active' : '');
+    dot.addEventListener('click', () => goTo(i));
+    dotsContainer.appendChild(dot);
+  });
+
+  function goTo(index) {
+    current = index;
+    const cardW = cards[0].offsetWidth + 24;
+    slider.style.transform = `translateX(-${current * cardW}px)`;
+    document.querySelectorAll('.slider-dot').forEach((d, i) => d.classList.toggle('active', i === current));
+  }
+
+  function nextSlide() {
+    goTo((current + 1) % cards.length);
+  }
+
+  autoSlide = setInterval(nextSlide, 4000);
+  slider.addEventListener('mouseenter', () => clearInterval(autoSlide));
+  slider.addEventListener('mouseleave', () => { autoSlide = setInterval(nextSlide, 4000); });
+
+  // FAQ
+  document.querySelectorAll('.faq-question').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const item = btn.parentElement;
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+      if (!isOpen) item.classList.add('open');
+    });
+  });
+
+  // PHONE MASK
+  const telInput = document.getElementById('telInput');
+  if (telInput) {
+    telInput.addEventListener('input', (e) => {
+      let v = e.target.value.replace(/\D/g, '');
+      if (v.length <= 11) {
+        v = v.replace(/^(\d{2})(\d)/, '($1) $2');
+        v = v.replace(/(\d{5})(\d)/, '$1-$2');
+      }
+      e.target.value = v;
+    });
+  }
+
+  // FORM SUBMIT
+  document.getElementById('contatoForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const form = e.target;
+    const success = document.getElementById('formSuccess');
+    form.style.display = 'none';
+    success.style.display = 'block';
+  });
+</script>
+</body>
+</html>
